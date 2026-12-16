@@ -142,23 +142,113 @@ if (!movimentoReduzido && "IntersectionObserver" in window) {
 
 }
 
+
 /* ========================================
-   AGENDAMENTO DEMONSTRATIVO
+   SISTEMA DE AGENDAMENTOS
+   FRAN ESTÉTICA AUTOMOTIVA
 ======================================== */
 
-const formularioAgendamento = document.querySelector(
+// Identificação do armazenamento.
+const chaveAgendamentos = "fran_agendamentos";
+
+
+// Busca os agendamentos salvos.
+function obterAgendamentos() {
+
+    try {
+
+        const dados = localStorage.getItem(chaveAgendamentos);
+
+        return dados ? JSON.parse(dados) : [];
+
+    } catch (erro) {
+
+        return [];
+
+    }
+
+}
+
+
+// Salva os agendamentos.
+function salvarAgendamentos(agendamentos) {
+
+    try {
+
+        localStorage.setItem(
+            chaveAgendamentos,
+            JSON.stringify(agendamentos)
+        );
+
+        return true;
+
+    } catch (erro) {
+
+        return false;
+
+    }
+
+}
+
+
+// Formata a data.
+function formatarDataAgendamento(data) {
+
+    if (!data) {
+        return "Não informado";
+    }
+
+    const dataFormatada = new Date(data + "T12:00:00");
+
+    return dataFormatada.toLocaleDateString("pt-BR");
+
+}
+
+
+// Cria campos de informação para o painel.
+function criarCampoAgendamento(titulo, valor) {
+
+    const campo = document.createElement("div");
+
+    campo.className = "campo-agendamento-admin";
+
+    const rotulo = document.createElement("small");
+
+    rotulo.textContent = titulo;
+
+    const conteudo = document.createElement("p");
+
+    conteudo.textContent = valor || "Não informado";
+
+    campo.appendChild(rotulo);
+
+    campo.appendChild(conteudo);
+
+    return campo;
+
+}
+
+
+/* ========================================
+   RECEBER NOVO AGENDAMENTO
+======================================== */
+
+const formularioNovoAgendamento = document.querySelector(
     "#form-agendamento"
 );
 
-if (formularioAgendamento) {
+if (formularioNovoAgendamento) {
 
-    const campoData = document.querySelector("#data-agendamento");
-
-    const mensagemAgendamento = document.querySelector(
+    const mensagem = document.querySelector(
         "#mensagem-agendamento"
     );
 
-    // Impede selecionar uma data anterior ao dia atual.
+    const campoData = document.querySelector(
+        "#data-agendamento"
+    );
+
+
+    // Define a data mínima como hoje.
     if (campoData) {
 
         const hoje = new Date();
@@ -169,44 +259,426 @@ if (formularioAgendamento) {
 
         const dia = String(hoje.getDate()).padStart(2, "0");
 
-        campoData.min = ano + "-" + mes + "-" + dia;
+        campoData.min = `${ano}-${mes}-${dia}`;
 
     }
 
-    formularioAgendamento.addEventListener("submit", function (evento) {
 
-        evento.preventDefault();
+    formularioNovoAgendamento.addEventListener(
+        "submit",
+        function (evento) {
 
-        if (!campoData || !campoData.value) {
-            return;
+            evento.preventDefault();
+
+
+            // Captura os dados do formulário.
+            const dados = new FormData(formularioNovoAgendamento);
+
+            const nome = dados.get("nome").trim();
+
+            const telefone = dados.get("telefone").trim();
+
+            const servico = dados.get("servico").trim();
+
+            const veiculo = dados.get("veiculo").trim();
+
+            const estofado = dados.get("estofado").trim();
+
+            const data = dados.get("data");
+
+            const horario = dados.get("horario");
+
+            const endereco = dados.get("endereco").trim();
+
+            const observacoes = dados.get("observacoes").trim();
+
+
+            // Verifica a data escolhida.
+            const dataEscolhida = new Date(data + "T12:00:00");
+
+            const hoje = new Date();
+
+            hoje.setHours(0, 0, 0, 0);
+
+            if (dataEscolhida < hoje) {
+
+                mensagem.textContent =
+                    "Escolha uma data a partir de hoje.";
+
+                mensagem.style.color = "#a92630";
+
+                return;
+
+            }
+
+
+            // Impede agendamentos aos finais de semana.
+            const diaSemana = dataEscolhida.getDay();
+
+            if (diaSemana === 0 || diaSemana === 6) {
+
+                mensagem.textContent =
+                    "O atendimento acontece de segunda a sexta-feira.";
+
+                mensagem.style.color = "#a92630";
+
+                return;
+
+            }
+
+
+            // Monta o objeto com todas as informações.
+            const novoAgendamento = {
+
+                id: Date.now().toString(),
+
+                nome: nome,
+
+                telefone: telefone,
+
+                servico: servico,
+
+                veiculo: veiculo,
+
+                estofado: estofado,
+
+                data: data,
+
+                horario: horario,
+
+                endereco: endereco,
+
+                observacoes: observacoes,
+
+                status: "Pendente",
+
+                criadoEm: new Date().toISOString()
+
+            };
+
+
+            // Busca os agendamentos existentes.
+            const agendamentos = obterAgendamentos();
+
+
+            // Adiciona o novo agendamento.
+            agendamentos.unshift(novoAgendamento);
+
+
+            // Salva no navegador.
+            const salvou = salvarAgendamentos(agendamentos);
+
+            if (!salvou) {
+
+                mensagem.textContent =
+                    "Não foi possível salvar a solicitação.";
+
+                mensagem.style.color = "#a92630";
+
+                return;
+
+            }
+
+
+            // Limpa o formulário.
+            formularioNovoAgendamento.reset();
+
+
+            // Atualiza a data mínima.
+            if (campoData) {
+
+                campoData.min = [
+                    new Date().getFullYear(),
+                    String(new Date().getMonth() + 1).padStart(2, "0"),
+                    String(new Date().getDate()).padStart(2, "0")
+                ].join("-");
+
+            }
+
+
+            // Mostra a confirmação.
+            mensagem.textContent =
+                "Solicitação registrada! Aguarde a confirmação da empresa.";
+
+            mensagem.style.color = "#287544";
+
         }
 
-        const dataEscolhida = new Date(
-            campoData.value + "T12:00:00"
+    );
+
+}
+
+
+/* ========================================
+   MOSTRAR AGENDAMENTOS NA ADMINISTRAÇÃO
+======================================== */
+
+function mostrarAgendamentosAdmin() {
+
+    const lista = document.querySelector(
+        "#lista-agendamentos-admin"
+    );
+
+    const quantidade = document.querySelector(
+        "#quantidade-agendamentos"
+    );
+
+    if (!lista) {
+        return;
+    }
+
+
+    // Busca os dados salvos.
+    const agendamentos = obterAgendamentos();
+
+    lista.replaceChildren();
+
+
+    // Atualiza o total.
+    if (quantidade) {
+
+        quantidade.textContent = agendamentos.length;
+
+    }
+
+
+    // Atualiza os indicadores do painel.
+    const totalPainel = document.querySelector(
+        "#total-agendamentos"
+    );
+
+    const pendentesPainel = document.querySelector(
+        "#pendentes-agendamentos"
+    );
+
+    if (totalPainel) {
+
+        totalPainel.textContent = agendamentos.length;
+
+    }
+
+    if (pendentesPainel) {
+
+        const pendentes = agendamentos.filter(
+            function (agendamento) {
+
+                return agendamento.status === "Pendente";
+
+            }
         );
 
-        const diaDaSemana = dataEscolhida.getDay();
+        pendentesPainel.textContent = pendentes.length;
 
-        // Não permite sábado ou domingo.
-        if (diaDaSemana === 0 || diaDaSemana === 6) {
+    }
 
-            mensagemAgendamento.textContent =
-                "Escolha um dia entre segunda e sexta-feira.";
 
-            mensagemAgendamento.style.color = "#a92630";
+    // Quando não existem agendamentos.
+    if (agendamentos.length === 0) {
 
-            return;
+        const vazio = document.createElement("p");
 
-        }
+        vazio.className = "lista-vazia";
 
-        mensagemAgendamento.textContent =
-            "Demonstração concluída! Nenhuma solicitação foi enviada ou salva. O agendamento real será implementado em outra etapa.";
+        vazio.textContent =
+            "Nenhum agendamento recebido até o momento.";
 
-        mensagemAgendamento.style.color = "#287544";
+        lista.appendChild(vazio);
+
+        return;
+
+    }
+
+
+    // Cria os cartões de cada agendamento.
+    agendamentos.forEach(function (agendamento) {
+
+        const cartao = document.createElement("article");
+
+        cartao.className = "cartao-agendamento-admin";
+
+
+        // Cabeçalho do cartão.
+        const topo = document.createElement("div");
+
+        topo.className = "topo-agendamento-admin";
+
+
+        const titulo = document.createElement("h3");
+
+        titulo.textContent = agendamento.nome;
+
+
+        const status = document.createElement("span");
+
+        status.className = "status-agendamento";
+
+        status.textContent = agendamento.status;
+
+
+        topo.appendChild(titulo);
+
+        topo.appendChild(status);
+
+
+        // Dados completos.
+        const dados = document.createElement("div");
+
+        dados.className = "dados-agendamento-admin";
+
+
+        const campos = [
+
+            ["Telefone", agendamento.telefone],
+
+            ["Serviço solicitado", agendamento.servico],
+
+            ["Veículo", agendamento.veiculo],
+
+            ["Sofá ou colchão", agendamento.estofado],
+
+            ["Data desejada", formatarDataAgendamento(agendamento.data)],
+
+            ["Horário desejado", agendamento.horario],
+
+            ["Endereço completo", agendamento.endereco],
+
+            ["Observações", agendamento.observacoes],
+
+            ["Recebido em",
+                agendamento.criadoEm
+                    ? new Date(agendamento.criadoEm).toLocaleString("pt-BR")
+                    : "Não informado"
+            ]
+
+        ];
+
+
+        // Adiciona cada informação.
+        campos.forEach(function (campo) {
+
+            dados.appendChild(
+                criarCampoAgendamento(campo[0], campo[1])
+            );
+
+        });
+
+
+        // Botão de exclusão.
+        const botaoExcluir = document.createElement("button");
+
+        botaoExcluir.type = "button";
+
+        botaoExcluir.className = "botao-excluir-agendamento";
+
+        botaoExcluir.textContent = "Excluir agendamento";
+
+        botaoExcluir.dataset.id = agendamento.id;
+
+
+        // Monta o cartão.
+        cartao.appendChild(topo);
+
+        cartao.appendChild(dados);
+
+        cartao.appendChild(botaoExcluir);
+
+        lista.appendChild(cartao);
 
     });
 
 }
+
+
+/* ========================================
+   EXCLUIR AGENDAMENTO
+======================================== */
+
+const listaAdminAgendamentos = document.querySelector(
+    "#lista-agendamentos-admin"
+);
+
+if (listaAdminAgendamentos) {
+
+    listaAdminAgendamentos.addEventListener(
+        "click",
+        function (evento) {
+
+            const botao = evento.target.closest(
+                ".botao-excluir-agendamento"
+            );
+
+            if (!botao) {
+                return;
+            }
+
+
+            // Confirma antes de excluir.
+            const confirmar = confirm(
+                "Deseja realmente excluir este agendamento?"
+            );
+
+            if (!confirmar) {
+                return;
+            }
+
+
+            const id = botao.dataset.id;
+
+            const agendamentos = obterAgendamentos();
+
+
+            // Remove somente o agendamento selecionado.
+            const atualizados = agendamentos.filter(
+                function (agendamento) {
+
+                    return agendamento.id !== id;
+
+                }
+            );
+
+
+            // Salva a lista atualizada.
+            const salvou = salvarAgendamentos(atualizados);
+
+            if (!salvou) {
+
+                alert("Não foi possível excluir o agendamento.");
+
+                return;
+
+            }
+
+
+            // Atualiza a tela.
+            mostrarAgendamentosAdmin();
+
+            alert("Agendamento excluído com sucesso!");
+
+        }
+    );
+
+}
+
+
+/* ========================================
+   ATUALIZAÇÃO DA LISTA
+======================================== */
+
+// Carrega os agendamentos ao abrir o painel.
+mostrarAgendamentosAdmin();
+
+
+// Atualiza caso os dados sejam alterados em outra aba.
+window.addEventListener("storage", function (evento) {
+
+    if (evento.key === chaveAgendamentos) {
+
+        mostrarAgendamentosAdmin();
+
+    }
+
+});
+
 
 /* ========================================
    LOGIN DA ÁREA ADMINISTRATIVA

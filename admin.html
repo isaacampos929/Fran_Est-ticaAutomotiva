@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -22,30 +23,54 @@
     <header class="cabecalho">
 
         <a class="marca" href="index.html">
+
             <span class="marca-nome">FRAN<span>.</span></span>
-            <span class="marca-descricao">ESTÉTICA AUTOMOTIVA</span>
+
+            <span class="marca-descricao">
+                ESTÉTICA AUTOMOTIVA
+            </span>
+
         </a>
 
-        <button class="botao-menu" type="button"
-            aria-label="Abrir menu" aria-expanded="false">
+
+        <button
+            class="botao-menu"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false">
+
             ☰
+
         </button>
 
+
         <nav class="navegacao">
+
             <a href="index.html">Início</a>
+
             <a href="historia.html">História</a>
+
             <a href="servicos.html">Serviços</a>
+
             <a href="trabalhos.html">Trabalhos</a>
+
             <a href="avaliacoes.html">Avaliações</a>
+
             <a href="agendamento.html">Agendamento</a>
+
             <a href="contato.html">Contato</a>
-            <a class="link-admin" href="admin.html">Administração</a>
+
+            <a class="link-admin" href="admin.html">
+                Administração
+            </a>
+
         </nav>
 
     </header>
 
 
     <main>
+
 
         <!-- ========================================
              TELA DE LOGIN
@@ -55,16 +80,26 @@
 
             <div class="login-caixa">
 
-                <p class="etiqueta">FRAN ESTÉTICA AUTOMOTIVA</p>
+                <p class="etiqueta">
+                    FRAN ESTÉTICA AUTOMOTIVA
+                </p>
 
-                <h1>Acesso <span>restrito.</span></h1>
+
+                <h1>
+                    Acesso <span>restrito.</span>
+                </h1>
+
 
                 <p class="login-descricao">
                     Área exclusiva para os responsáveis pela empresa.
                     Informe suas credenciais para continuar.
                 </p>
 
+
                 <form id="form-login-admin">
+
+
+                    <!-- USUÁRIO -->
 
                     <div class="login-campo">
 
@@ -82,6 +117,8 @@
                     </div>
 
 
+                    <!-- SENHA -->
+
                     <div class="login-campo">
 
                         <label for="senha-admin">
@@ -98,8 +135,12 @@
                     </div>
 
 
+                    <!-- MENSAGEM DE ERRO -->
+
                     <p id="mensagem-login" role="alert"></p>
 
+
+                    <!-- BOTÃO ENTRAR -->
 
                     <button
                         type="submit"
@@ -108,6 +149,7 @@
                         Entrar no painel
 
                     </button>
+
 
                 </form>
 
@@ -121,6 +163,7 @@
         </section>
 
 
+
         <!-- ========================================
              PAINEL ADMINISTRATIVO
         ======================================== -->
@@ -131,15 +174,21 @@
             hidden>
 
 
-            <!-- CABEÇALHO DO PAINEL -->
+            <!-- ========================================
+                 CABEÇALHO DO PAINEL
+            ======================================== -->
 
             <div class="admin-topo">
 
                 <div>
 
-                    <p class="etiqueta">ÁREA ADMINISTRATIVA</p>
+                    <p class="etiqueta">
+                        ÁREA ADMINISTRATIVA
+                    </p>
 
-                    <h1>Painel <span>Fran.</span></h1>
+                    <h1>
+                        Painel <span>Fran.</span>
+                    </h1>
 
                     <p>
                         Bem-vindo(a),
@@ -161,14 +210,18 @@
             </div>
 
 
-            <!-- AVISO DO RASCUNHO -->
+
+            <!-- ========================================
+                 AVISO DO RASCUNHO
+            ======================================== -->
 
             <div class="aviso-edicao aviso-atencao">
 
-                Demonstração visual: este painel ainda não possui
-                banco de dados nem gerenciamento real de agendamentos.
+                Este painel está em versão de demonstração.
+                Os dados são armazenados localmente no navegador.
 
             </div>
+
 
 
             <!-- ========================================
@@ -179,11 +232,16 @@
 
                 <div>
 
-                    <p class="etiqueta">VISÃO GERAL</p>
+                    <p class="etiqueta">
+                        VISÃO GERAL
+                    </p>
 
-                    <h2>Resumo dos agendamentos</h2>
+                    <h2>
+                        Resumo dos agendamentos
+                    </h2>
 
                 </div>
+
 
                 <span class="status-demo">
                     MODO RASCUNHO
@@ -192,96 +250,151 @@
             </div>
 
 
+
             <div class="grade grade-4">
 
+
+                <!-- TOTAL -->
+
                 <article class="numero-painel">
 
-                    <small>Total</small>
+                    <small>
+                        Total
+                    </small>
 
-                    <strong>00</strong>
+                    <strong id="total-agendamentos">
+                        00
+                    </strong>
 
-                    <span>Agendamentos</span>
+                    <span>
+                        Agendamentos recebidos
+                    </span>
 
                 </article>
 
 
+
+                <!-- PENDENTES -->
+
                 <article class="numero-painel">
 
-                    <small>Pendentes</small>
+                    <small>
+                        Pendentes
+                    </small>
 
-                    <strong>00</strong>
+                    <strong id="pendentes-agendamentos">
+                        00
+                    </strong>
 
-                    <span>Aguardando confirmação</span>
+                    <span>
+                        Aguardando confirmação
+                    </span>
 
                 </article>
 
 
+
+                <!-- CONFIRMADOS -->
+
                 <article class="numero-painel">
 
-                    <small>Confirmados</small>
+                    <small>
+                        Confirmados
+                    </small>
 
-                    <strong>00</strong>
+                    <strong>
+                        00
+                    </strong>
 
-                    <span>Atendimentos marcados</span>
+                    <span>
+                        Atendimentos marcados
+                    </span>
 
                 </article>
 
 
+
+                <!-- CONCLUÍDOS -->
+
                 <article class="numero-painel">
 
-                    <small>Concluídos</small>
+                    <small>
+                        Concluídos
+                    </small>
 
-                    <strong>00</strong>
+                    <strong>
+                        00
+                    </strong>
 
-                    <span>Atendimentos finalizados</span>
+                    <span>
+                        Atendimentos finalizados
+                    </span>
 
                 </article>
+
 
             </div>
+
 
 
             <!-- ========================================
-                 PRÓXIMOS AGENDAMENTOS
+                 GERENCIAMENTO DE AGENDAMENTOS
             ======================================== -->
 
-            <div class="caixa-painel">
-
-                <h2>Próximos agendamentos</h2>
-
-                <div class="tabela-responsiva">
-
-                    <table>
-
-                        <thead>
-
-                            <tr>
-                                <th>Cliente</th>
-                                <th>Serviço</th>
-                                <th>Data</th>
-                                <th>Horário</th>
-                                <th>Status</th>
-                            </tr>
-
-                        </thead>
+            <div class="caixa-painel gerenciamento-agendamentos">
 
 
-                        <tbody>
+                <!-- TÍTULO -->
 
-                            <tr>
+                <div class="cabecalho-secao">
 
-                                <td colspan="5">
-                                    Nenhum agendamento cadastrado.
-                                </td>
+                    <div>
 
-                            </tr>
+                        <p class="etiqueta">
+                            SOLICITAÇÕES RECEBIDAS
+                        </p>
 
-                        </tbody>
+                        <h2>
+                            Agendamentos dos clientes
+                        </h2>
 
-                    </table>
+                        <p>
+                            Consulte os dados completos e gerencie
+                            as solicitações recebidas.
+                        </p>
+
+                    </div>
+
+
+                    <span class="status-demo">
+
+                        <span id="quantidade-agendamentos">
+                            0
+                        </span>
+
+                        solicitações
+
+                    </span>
 
                 </div>
 
+
+
+                <!-- LISTA DE AGENDAMENTOS -->
+
+                <div
+                    class="lista-agendamentos-admin"
+                    id="lista-agendamentos-admin">
+
+                    <p class="lista-vazia">
+                        Nenhum agendamento recebido até o momento.
+                    </p>
+
+                </div>
+
+
             </div>
+
 
 
             <!-- ========================================
@@ -290,30 +403,50 @@
 
             <div class="grade grade-2">
 
+
+                <!-- SERVIÇOS -->
+
                 <div class="caixa-painel">
 
-                    <h2>Gerenciar serviços</h2>
+                    <p class="etiqueta">
+                        CONFIGURAÇÕES
+                    </p>
+
+                    <h2>
+                        Gerenciar serviços
+                    </h2>
 
                     <p>
-                        Área prevista para cadastrar serviços,
-                        descrições, preços e duração.
+                        Área destinada ao cadastro de serviços,
+                        descrições, preços e duração dos atendimentos.
                     </p>
 
                 </div>
 
 
+
+                <!-- DISPONIBILIDADE -->
+
                 <div class="caixa-painel">
 
-                    <h2>Disponibilidade</h2>
+                    <p class="etiqueta">
+                        AGENDA
+                    </p>
+
+                    <h2>
+                        Disponibilidade
+                    </h2>
 
                     <p>
-                        Área prevista para configurar dias,
-                        horários e bloqueios da agenda.
+                        Área destinada à configuração dos dias,
+                        horários de atendimento e bloqueios da agenda.
                     </p>
 
                 </div>
+
 
             </div>
+
 
 
             <!-- ========================================
@@ -322,17 +455,25 @@
 
             <div class="caixa-painel gerenciamento-avaliacoes">
 
+
+                <!-- TÍTULO -->
+
                 <div class="cabecalho-secao">
 
                     <div>
 
-                        <p class="etiqueta">GERENCIAMENTO</p>
+                        <p class="etiqueta">
+                            GERENCIAMENTO
+                        </p>
 
-                        <h2>Avaliações dos clientes</h2>
+                        <h2>
+                            Avaliações dos clientes
+                        </h2>
 
                         <p>
-                            Visualize e remova avaliações que não
-                            devem permanecer publicadas no site.
+                            Visualize as avaliações publicadas
+                            e exclua aquelas que considerar inadequadas
+                            ou irrelevantes.
                         </p>
 
                     </div>
@@ -340,7 +481,10 @@
 
                     <span class="status-demo">
 
-                        <span id="quantidade-avaliacoes">0</span>
+                        <span id="quantidade-avaliacoes">
+                            0
+                        </span>
+
                         avaliações
 
                     </span>
@@ -348,24 +492,29 @@
                 </div>
 
 
-                <!-- LISTA ADMINISTRATIVA DE AVALIAÇÕES -->
+
+                <!-- LISTA DE AVALIAÇÕES -->
 
                 <div
                     class="grade grade-2"
                     id="lista-avaliacoes-admin">
 
-                    <p>
-                        Carregando avaliações...
+                    <p class="lista-vazia">
+                        Nenhuma avaliação publicada no momento.
                     </p>
 
                 </div>
 
+
             </div>
+
 
 
         </section>
 
+
     </main>
+
 
 
     <!-- ========================================
@@ -376,9 +525,14 @@
 
         <div class="rodape-conteudo">
 
+
+            <!-- MARCA -->
+
             <a class="marca marca-rodape" href="index.html">
 
-                <span class="marca-nome">FRAN<span>.</span></span>
+                <span class="marca-nome">
+                    FRAN<span>.</span>
+                </span>
 
                 <span class="marca-descricao">
                     ESTÉTICA AUTOMOTIVA
@@ -387,33 +541,52 @@
             </a>
 
 
+
+            <!-- DESCRIÇÃO -->
+
             <p>
                 Qualidade e cuidado em cada detalhe.
             </p>
 
 
+
+            <!-- LINKS -->
+
             <div class="links-rodape">
 
-                <a href="contato.html">Contato</a>
+                <a href="contato.html">
+                    Contato
+                </a>
 
-                <a href="privacidade.html">Privacidade</a>
+                <a href="privacidade.html">
+                    Privacidade
+                </a>
 
-                <a href="admin.html">Administração</a>
+                <a href="admin.html">
+                    Administração
+                </a>
 
             </div>
 
+
         </div>
 
+
+
+        <!-- COPYRIGHT -->
 
         <p class="copyright">
 
             © <span class="ano-atual"></span>
 
-            Fran Estética Automotiva. Rascunho do site.
+            Fran Estética Automotiva.
+            Todos os direitos reservados.
 
         </p>
 
+
     </footer>
+
 
 </body>
 

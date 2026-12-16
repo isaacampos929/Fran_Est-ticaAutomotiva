@@ -1039,3 +1039,123 @@ td {
     }
 
 }
+
+/* ========================================
+   GERENCIAMENTO DE AGENDAMENTOS
+======================================== */
+
+.gerenciamento-agendamentos {
+    margin-top: 30px;
+}
+
+.lista-agendamentos-admin {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.cartao-agendamento-admin {
+    min-width: 0;
+    padding: 25px;
+
+    background: #fbfaf8;
+    border: 1px solid var(--cinza-claro);
+    border-radius: 20px;
+
+    transition: 0.3s ease;
+    animation: subirSuave 0.4s ease;
+}
+
+.cartao-agendamento-admin:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--sombra);
+}
+
+.topo-agendamento-admin {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--cinza-claro);
+}
+
+.topo-agendamento-admin h3 {
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.status-agendamento {
+    flex-shrink: 0;
+    padding: 6px 11px;
+
+    color: #85651c;
+    background: #f5edda;
+    border-radius: 30px;
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.dados-agendamento-admin {
+    display: grid;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.campo-agendamento-admin {
+    display: grid;
+    gap: 3px;
+    min-width: 0;
+}
+
+.campo-agendamento-admin small {
+    color: var(--cinza);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.campo-agendamento-admin p {
+    color: var(--preto);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.botao-excluir-agendamento {
+    width: 100%;
+    margin-top: 22px;
+    padding: 12px;
+
+    color: var(--vermelho);
+    background: var(--vermelho-claro);
+
+    border: 1px solid #edc9cc;
+    border-radius: 30px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    transition: 0.3s ease;
+}
+
+.botao-excluir-agendamento:hover {
+    color: var(--branco);
+    background: var(--vermelho);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 760px) {
+
+    .lista-agendamentos-admin {
+        grid-template-columns: 1fr;
+    }
+
+    .topo-agendamento-admin {
+        flex-direction: column;
+    }
+
+}
