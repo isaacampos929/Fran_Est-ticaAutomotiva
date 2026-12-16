@@ -1,28 +1,86 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Fran Estética Automotiva | Agendamento</title><link rel="stylesheet" href="css/style.css"><script src="js/script.js" defer></script></head>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fran Estética Automotiva | Agendamento</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/script.js" defer></script>
+</head>
+
 <body>
-    <header class="cabecalho"><a class="marca" href="index.html"><span class="marca-nome">FRAN<span>.</span></span><span class="marca-descricao">ESTÉTICA AUTOMOTIVA</span></a><button class="botao-menu" type="button" aria-label="Abrir menu" aria-expanded="false">☰</button><nav class="navegacao"><a href="index.html">Início</a><a href="historia.html">História</a><a href="servicos.html">Serviços</a><a href="trabalhos.html">Trabalhos</a><a href="avaliacoes.html">Avaliações</a><a href="agendamento.html">Agendamento</a><a href="contato.html">Contato</a><a class="link-admin" href="admin.html">Área administrativa</a></nav></header>
+    <header class="cabecalho"><a class="marca" href="index.html"><span class="marca-nome">FRAN<span>.</span></span><span
+                class="marca-descricao">ESTÉTICA AUTOMOTIVA</span></a><button class="botao-menu" type="button"
+            aria-label="Abrir menu" aria-expanded="false">☰</button>
+        <nav class="navegacao"><a href="index.html">Início</a><a href="historia.html">História</a><a
+                href="servicos.html">Serviços</a><a href="trabalhos.html">Trabalhos</a><a
+                href="avaliacoes.html">Avaliações</a><a href="agendamento.html">Agendamento</a><a
+                href="contato.html">Contato</a><a class="link-admin" href="admin.html">Área administrativa</a></nav>
+    </header>
     <main>
-        <section class="titulo-pagina"><p class="etiqueta">RESERVE UM HORÁRIO</p><h1>Vamos agendar seu <span>atendimento?</span></h1><p>Preencha os dados abaixo para visualizar o fluxo de agendamento.</p></section>
+        <section class="titulo-pagina">
+            <p class="etiqueta">RESERVE UM HORÁRIO</p>
+            <h1>Vamos agendar seu <span>atendimento?</span></h1>
+            <p>Preencha os dados abaixo para visualizar o fluxo de agendamento.</p>
+        </section>
         <section class="secao secao-formulario">
             <form class="formulario" id="form-agendamento">
                 <h2>Seus dados</h2>
                 <div class="grade-campos">
                     <label>Nome completo<input type="text" name="nome" placeholder="Seu nome" required></label>
                     <label>Telefone<input type="tel" name="telefone" placeholder="(00) 00000-0000" required></label>
-                    <label class="campo-largo">Serviço desejado<select name="servico" required><option value="">Selecione um serviço</option><option>Lavagem de carros</option><option>Lavagem de motos</option><option>Higienização de sofás</option><option>Higienização de colchões</option></select></label>
+                    <label class="campo-largo">Serviço desejado<select name="servico" required>
+                            <option value="">Selecione um serviço</option>
+                            <option>Lavagem de carros</option>
+                            <option>Lavagem de motos</option>
+                            <option>Higienização de sofás</option>
+                            <option>Higienização de colchões</option>
+                        </select></label>
                     <label>Data desejada<input type="date" name="data" id="data-agendamento" required></label>
-                    <label>Horário desejado<select name="horario" required><option value="">Selecione um horário</option><option>08:00</option><option>09:00</option><option>10:00</option><option>11:00</option><option>12:00</option><option>13:00</option><option>14:00</option><option>15:00</option></select></label>
-                    <label class="campo-largo">Endereço completo<input type="text" name="endereco" placeholder="Rua, número, bairro e cidade" required></label>
-                    <label class="campo-largo">Observações<textarea name="observacoes" rows="4" placeholder="Informações adicionais (opcional)"></textarea></label>
+                    <label>Horário desejado<select name="horario" required>
+                            <option value="">Selecione um horário</option>
+                            <option>08:00</option>
+                            <option>09:00</option>
+                            <option>10:00</option>
+                            <option>11:00</option>
+                            <option>12:00</option>
+                            <option>13:00</option>
+                            <option>14:00</option>
+                            <option>15:00</option>
+                        </select></label>
+                    <label class="campo-largo">Endereço completo<input type="text" name="endereco"
+                            placeholder="Rua, número, bairro e cidade" required></label>
+                    <label class="campo-largo">Observações<textarea name="observacoes" rows="4"
+                            placeholder="Informações adicionais (opcional)"></textarea></label>
                 </div>
                 <button class="botao botao-principal" type="submit">Visualizar solicitação</button>
                 <p class="mensagem-formulario" id="mensagem-agendamento" role="status"></p>
-                <p class="nota-informativa">Este formulário é apenas uma demonstração. Não consulta horários reais, não salva dados e não envia solicitações.</p>
+                <p class="nota-informativa">Este formulário é apenas uma demonstração. Não consulta horários reais, não
+                    salva dados e não envia solicitações.</p>
             </form>
-            <aside class="informacao-lateral"><p class="etiqueta">HORÁRIO DE ATENDIMENTO</p><h3>Segunda a sexta</h3><p>Das 08h às 16h.</p><div class="linha-fina"></div><p class="etiqueta">IMPORTANTE</p><p>O atendimento é realizado a domicílio. Pode haver alteração no valor conforme a localidade e o serviço solicitado.</p></aside>
+            <aside class="informacao-lateral">
+                <p class="etiqueta">HORÁRIO DE ATENDIMENTO</p>
+                <h3>Segunda a sexta</h3>
+                <p>Das 08h às 16h.</p>
+                <div class="linha-fina"></div>
+                <p class="etiqueta">IMPORTANTE</p>
+                <p>O atendimento é realizado a domicílio. Pode haver alteração no valor conforme a localidade e o
+                    serviço solicitado.</p>
+            </aside>
         </section>
     </main>
-    <footer class="rodape"><div class="rodape-conteudo"><a class="marca marca-rodape" href="index.html"><span class="marca-nome">FRAN<span>.</span></span><span class="marca-descricao">ESTÉTICA AUTOMOTIVA</span></a><p>Qualidade e cuidado em cada detalhe.</p><div class="links-rodape"><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><a href="admin.html">Administração</a></div></div><p class="copyright">© <span class="ano-atual"></span> Fran Estética Automotiva. Rascunho do site.</p></footer>
-</body></html>
+    <footer class="rodape">
+        <div class="rodape-conteudo"><a class="marca marca-rodape" href="index.html"><span
+                    class="marca-nome">FRAN<span>.</span></span><span class="marca-descricao">ESTÉTICA
+                    AUTOMOTIVA</span></a>
+            <p>Qualidade e cuidado em cada detalhe.</p>
+            <div class="links-rodape"><a href="contato.html">Contato</a><a href="privacidade.html">Privacidade</a><a
+                    href="admin.html">Administração</a></div>
+        </div>
+        <p class="copyright">© <span class="ano-atual"></span> Fran Estética Automotiva. Rascunho do site.</p>
+    </footer>
+</body>
+
+</html>
