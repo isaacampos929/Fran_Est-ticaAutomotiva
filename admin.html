@@ -15,7 +15,10 @@
 
 <body>
 
-    <!-- CABEÇALHO -->
+    <!-- ========================================
+         CABEÇALHO
+    ======================================== -->
+
     <header class="cabecalho">
 
         <a class="marca" href="index.html">
@@ -24,7 +27,9 @@
         </a>
 
         <button class="botao-menu" type="button"
-            aria-label="Abrir menu" aria-expanded="false">☰</button>
+            aria-label="Abrir menu" aria-expanded="false">
+            ☰
+        </button>
 
         <nav class="navegacao">
             <a href="index.html">Início</a>
@@ -39,9 +44,13 @@
 
     </header>
 
+
     <main>
 
-        <!-- TELA DE LOGIN -->
+        <!-- ========================================
+             TELA DE LOGIN
+        ======================================== -->
+
         <section class="login-admin" id="area-login">
 
             <div class="login-caixa">
@@ -58,7 +67,10 @@
                 <form id="form-login-admin">
 
                     <div class="login-campo">
-                        <label for="usuario-admin">Nome completo</label>
+
+                        <label for="usuario-admin">
+                            Nome completo
+                        </label>
 
                         <input
                             type="text"
@@ -66,10 +78,15 @@
                             placeholder="Digite seu nome completo"
                             autocomplete="username"
                             required>
+
                     </div>
 
+
                     <div class="login-campo">
-                        <label for="senha-admin">Senha</label>
+
+                        <label for="senha-admin">
+                            Senha
+                        </label>
 
                         <input
                             type="password"
@@ -77,15 +94,23 @@
                             placeholder="Digite sua senha"
                             autocomplete="current-password"
                             required>
+
                     </div>
+
 
                     <p id="mensagem-login" role="alert"></p>
 
-                    <button type="submit" class="botao botao-principal login-botao">
+
+                    <button
+                        type="submit"
+                        class="botao botao-principal login-botao">
+
                         Entrar no painel
+
                     </button>
 
                 </form>
+
 
                 <p class="login-rodape">
                     Área administrativa exclusiva.
@@ -96,67 +121,128 @@
         </section>
 
 
-        <!-- PAINEL ADMINISTRATIVO -->
-        <section class="secao painel-demo" id="painel-admin-conteudo" hidden>
+        <!-- ========================================
+             PAINEL ADMINISTRATIVO
+        ======================================== -->
+
+        <section
+            class="secao painel-demo"
+            id="painel-admin-conteudo"
+            hidden>
+
+
+            <!-- CABEÇALHO DO PAINEL -->
 
             <div class="admin-topo">
 
                 <div>
+
                     <p class="etiqueta">ÁREA ADMINISTRATIVA</p>
+
                     <h1>Painel <span>Fran.</span></h1>
-                    <p>Bem-vindo(a), <strong id="nome-logado"></strong>!</p>
+
+                    <p>
+                        Bem-vindo(a),
+                        <strong id="nome-logado"></strong>!
+                    </p>
+
                 </div>
 
-                <button type="button" class="botao botao-secundario"
+
+                <button
+                    type="button"
+                    class="botao botao-secundario"
                     id="botao-sair">
+
                     Sair da conta
+
                 </button>
 
             </div>
 
+
+            <!-- AVISO DO RASCUNHO -->
+
             <div class="aviso-edicao aviso-atencao">
-                Demonstração visual: este painel ainda não possui banco
-                de dados nem gerenciamento real de agendamentos.
+
+                Demonstração visual: este painel ainda não possui
+                banco de dados nem gerenciamento real de agendamentos.
+
             </div>
+
+
+            <!-- ========================================
+                 RESUMO DOS AGENDAMENTOS
+            ======================================== -->
 
             <div class="cabecalho-secao">
 
                 <div>
+
                     <p class="etiqueta">VISÃO GERAL</p>
+
                     <h2>Resumo dos agendamentos</h2>
+
                 </div>
 
-                <span class="status-demo">MODO RASCUNHO</span>
+                <span class="status-demo">
+                    MODO RASCUNHO
+                </span>
 
             </div>
+
 
             <div class="grade grade-4">
 
                 <article class="numero-painel">
+
                     <small>Total</small>
+
                     <strong>00</strong>
+
                     <span>Agendamentos</span>
+
                 </article>
 
+
                 <article class="numero-painel">
+
                     <small>Pendentes</small>
+
                     <strong>00</strong>
+
                     <span>Aguardando confirmação</span>
+
                 </article>
 
+
                 <article class="numero-painel">
+
                     <small>Confirmados</small>
+
                     <strong>00</strong>
+
                     <span>Atendimentos marcados</span>
+
                 </article>
 
+
                 <article class="numero-painel">
+
                     <small>Concluídos</small>
+
                     <strong>00</strong>
+
                     <span>Atendimentos finalizados</span>
+
                 </article>
 
             </div>
+
+
+            <!-- ========================================
+                 PRÓXIMOS AGENDAMENTOS
+            ======================================== -->
 
             <div class="caixa-painel">
 
@@ -167,6 +253,7 @@
                     <table>
 
                         <thead>
+
                             <tr>
                                 <th>Cliente</th>
                                 <th>Serviço</th>
@@ -174,14 +261,20 @@
                                 <th>Horário</th>
                                 <th>Status</th>
                             </tr>
+
                         </thead>
 
+
                         <tbody>
+
                             <tr>
+
                                 <td colspan="5">
                                     Nenhum agendamento cadastrado.
                                 </td>
+
                             </tr>
+
                         </tbody>
 
                     </table>
@@ -190,57 +283,138 @@
 
             </div>
 
+
+            <!-- ========================================
+                 GERENCIAMENTO DE SERVIÇOS
+            ======================================== -->
+
             <div class="grade grade-2">
 
                 <div class="caixa-painel">
+
                     <h2>Gerenciar serviços</h2>
+
                     <p>
                         Área prevista para cadastrar serviços,
                         descrições, preços e duração.
                     </p>
+
                 </div>
 
+
                 <div class="caixa-painel">
+
                     <h2>Disponibilidade</h2>
+
                     <p>
                         Área prevista para configurar dias,
                         horários e bloqueios da agenda.
                     </p>
+
                 </div>
 
             </div>
+
+
+            <!-- ========================================
+                 GERENCIAMENTO DE AVALIAÇÕES
+            ======================================== -->
+
+            <div class="caixa-painel gerenciamento-avaliacoes">
+
+                <div class="cabecalho-secao">
+
+                    <div>
+
+                        <p class="etiqueta">GERENCIAMENTO</p>
+
+                        <h2>Avaliações dos clientes</h2>
+
+                        <p>
+                            Visualize e remova avaliações que não
+                            devem permanecer publicadas no site.
+                        </p>
+
+                    </div>
+
+
+                    <span class="status-demo">
+
+                        <span id="quantidade-avaliacoes">0</span>
+                        avaliações
+
+                    </span>
+
+                </div>
+
+
+                <!-- LISTA ADMINISTRATIVA DE AVALIAÇÕES -->
+
+                <div
+                    class="grade grade-2"
+                    id="lista-avaliacoes-admin">
+
+                    <p>
+                        Carregando avaliações...
+                    </p>
+
+                </div>
+
+            </div>
+
 
         </section>
 
     </main>
 
 
-    <!-- RODAPÉ -->
+    <!-- ========================================
+         RODAPÉ
+    ======================================== -->
+
     <footer class="rodape">
 
         <div class="rodape-conteudo">
 
             <a class="marca marca-rodape" href="index.html">
+
                 <span class="marca-nome">FRAN<span>.</span></span>
-                <span class="marca-descricao">ESTÉTICA AUTOMOTIVA</span>
+
+                <span class="marca-descricao">
+                    ESTÉTICA AUTOMOTIVA
+                </span>
+
             </a>
 
-            <p>Qualidade e cuidado em cada detalhe.</p>
+
+            <p>
+                Qualidade e cuidado em cada detalhe.
+            </p>
+
 
             <div class="links-rodape">
+
                 <a href="contato.html">Contato</a>
+
                 <a href="privacidade.html">Privacidade</a>
+
                 <a href="admin.html">Administração</a>
+
             </div>
 
         </div>
 
+
         <p class="copyright">
+
             © <span class="ano-atual"></span>
+
             Fran Estética Automotiva. Rascunho do site.
+
         </p>
 
     </footer>
 
 </body>
+
 </html>

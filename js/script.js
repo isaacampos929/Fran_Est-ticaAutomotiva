@@ -331,3 +331,503 @@ if (botaoSair) {
     });
 
 }
+
+/* ========================================
+   SISTEMA DE AVALIAÇÕES
+   FRAN ESTÉTICA AUTOMOTIVA
+======================================== */
+
+// Identificação do armazenamento.
+const franChaveAvaliacoes = "fran_avaliacoes";
+
+// Lê as avaliações salvas.
+function franObterAvaliacoes() {
+
+    try {
+
+        const dados = localStorage.getItem(franChaveAvaliacoes);
+
+        return dados ? JSON.parse(dados) : [];
+
+    } catch (erro) {
+
+        return [];
+
+    }
+
+}
+
+
+// Salva as avaliações.
+function franSalvarAvaliacoes(avaliacoes) {
+
+    try {
+
+        localStorage.setItem(
+            franChaveAvaliacoes,
+            JSON.stringify(avaliacoes)
+        );
+
+        return true;
+
+    } catch (erro) {
+
+        return false;
+
+    }
+
+}
+
+
+// Formata a data.
+function franFormatarData(data) {
+
+    return new Date(data).toLocaleDateString("pt-BR");
+
+}
+
+
+// Cria um elemento de texto.
+function franCriarTexto(tag, classe, conteudo) {
+
+    const elemento = document.createElement(tag);
+
+    if (classe) {
+        elemento.className = classe;
+    }
+
+    elemento.textContent = conteudo;
+
+    return elemento;
+
+}
+
+
+/* ========================================
+   MOSTRAR AVALIAÇÕES NA PÁGINA PÚBLICA
+======================================== */
+
+function franMostrarAvaliacoes() {
+
+    const lista = document.querySelector("#lista-avaliacoes");
+
+    if (!lista) {
+        return;
+    }
+
+    const avaliacoes = franObterAvaliacoes();
+
+    lista.replaceChildren();
+
+    if (avaliacoes.length === 0) {
+
+        lista.appendChild(
+            franCriarTexto(
+                "p",
+                "lista-vazia",
+                "Ainda não temos avaliações publicadas. Seja o primeiro a compartilhar sua experiência!"
+            )
+        );
+
+        return;
+
+    }
+
+    avaliacoes.forEach(function (avaliacao) {
+
+        const cartao = document.createElement("article");
+
+        cartao.className =
+            "cartao-avaliacao cartao-avaliacao-dinamico";
+
+        const estrelas = franCriarTexto(
+            "span",
+            "estrelas",
+            "★".repeat(Number(avaliacao.nota)) +
+            "☆".repeat(5 - Number(avaliacao.nota))
+        );
+
+        estrelas.setAttribute(
+            "aria-label",
+            avaliacao.nota + " de 5 estrelas"
+        );
+
+        const comentario = franCriarTexto(
+            "p",
+            "",
+            avaliacao.comentario
+        );
+
+        const nome = franCriarTexto(
+            "strong",
+            "",
+            avaliacao.nome
+        );
+
+        const data = franCriarTexto(
+            "small",
+            "",
+            "Publicado em " + franFormatarData(avaliacao.data)
+        );
+
+        cartao.appendChild(estrelas);
+        cartao.appendChild(comentario);
+        cartao.appendChild(nome);
+        cartao.appendChild(data);
+
+        lista.appendChild(cartao);
+
+    });
+
+}
+
+
+/* ========================================
+   FORMULÁRIO DE NOVA AVALIAÇÃO
+======================================== */
+
+const franBotaoFormulario = document.querySelector(
+    "#botao-mostrar-avaliacao"
+);
+
+const franAreaFormulario = document.querySelector(
+    "#area-formulario-avaliacao"
+);
+
+const franFormulario = document.querySelector(
+    "#formulario-avaliacao"
+);
+
+const franBotaoCancelar = document.querySelector(
+    "#botao-cancelar-avaliacao"
+);
+
+const franMensagem = document.querySelector(
+    "#mensagem-avaliacao"
+);
+
+
+// Abre e fecha o formulário.
+if (franBotaoFormulario && franAreaFormulario) {
+
+    franBotaoFormulario.addEventListener("click", function () {
+
+        franAreaFormulario.hidden = !franAreaFormulario.hidden;
+
+        const aberto = !franAreaFormulario.hidden;
+
+        franBotaoFormulario.setAttribute(
+            "aria-expanded",
+            aberto
+        );
+
+        if (aberto) {
+
+            franAreaFormulario.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+    });
+
+}
+
+
+// Cancela a avaliação.
+if (franBotaoCancelar && franFormulario) {
+
+    franBotaoCancelar.addEventListener("click", function () {
+
+        franFormulario.reset();
+
+        franAreaFormulario.hidden = true;
+
+        franBotaoFormulario.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+    });
+
+}
+
+
+// Envia a avaliação.
+if (franFormulario) {
+
+    franFormulario.addEventListener("submit", function (evento) {
+
+        evento.preventDefault();
+
+        const nome = document.querySelector(
+            "#nome-avaliador"
+        ).value.trim();
+
+        const nota = Number(document.querySelector(
+            "#nota-avaliacao"
+        ).value);
+
+        const comentario = document.querySelector(
+            "#texto-avaliacao"
+        ).value.trim();
+
+
+        // Verifica os dados.
+        if (!nome || !comentario || nota < 1 || nota > 5) {
+
+            franMensagem.textContent =
+                "Preencha todos os campos corretamente.";
+
+            franMensagem.style.color = "#a92630";
+
+            return;
+
+        }
+
+
+        // Busca as avaliações existentes.
+        const avaliacoes = franObterAvaliacoes();
+
+
+        // Cria a nova avaliação.
+        const novaAvaliacao = {
+
+            id: Date.now().toString(),
+
+            nome: nome,
+
+            nota: nota,
+
+            comentario: comentario,
+
+            data: new Date().toISOString()
+
+        };
+
+
+        // Adiciona a avaliação no início da lista.
+        avaliacoes.unshift(novaAvaliacao);
+
+
+        // Salva no navegador.
+        const salvou = franSalvarAvaliacoes(avaliacoes);
+
+        if (!salvou) {
+
+            franMensagem.textContent =
+                "Não foi possível salvar. Verifique o armazenamento do navegador.";
+
+            franMensagem.style.color = "#a92630";
+
+            return;
+
+        }
+
+
+        // Atualiza a página.
+        franMostrarAvaliacoes();
+
+        franFormulario.reset();
+
+        franAreaFormulario.hidden = true;
+
+        franBotaoFormulario.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+
+        franMensagem.textContent =
+            "Sua avaliação foi publicada com sucesso!";
+
+        franMensagem.style.color = "#287544";
+
+    });
+
+}
+
+
+/* ========================================
+   GERENCIAR AVALIAÇÕES NA ADMINISTRAÇÃO
+======================================== */
+
+function franMostrarAvaliacoesAdmin() {
+
+    const lista = document.querySelector(
+        "#lista-avaliacoes-admin"
+    );
+
+    const quantidade = document.querySelector(
+        "#quantidade-avaliacoes"
+    );
+
+    if (!lista) {
+        return;
+    }
+
+    const avaliacoes = franObterAvaliacoes();
+
+    lista.replaceChildren();
+
+    // Atualiza a quantidade.
+    if (quantidade) {
+
+        quantidade.textContent = avaliacoes.length;
+
+    }
+
+
+    // Caso não existam avaliações.
+    if (avaliacoes.length === 0) {
+
+        lista.appendChild(
+            franCriarTexto(
+                "p",
+                "lista-vazia",
+                "Nenhuma avaliação publicada no momento."
+            )
+        );
+
+        return;
+
+    }
+
+
+    // Cria os cartões administrativos.
+    avaliacoes.forEach(function (avaliacao) {
+
+        const cartao = document.createElement("article");
+
+        cartao.className =
+            "cartao-avaliacao avaliacao-admin";
+
+        const estrelas = franCriarTexto(
+            "span",
+            "estrelas",
+            "★".repeat(Number(avaliacao.nota)) +
+            "☆".repeat(5 - Number(avaliacao.nota))
+        );
+
+        const comentario = franCriarTexto(
+            "p",
+            "",
+            avaliacao.comentario
+        );
+
+        const nome = franCriarTexto(
+            "strong",
+            "",
+            avaliacao.nome
+        );
+
+        const data = franCriarTexto(
+            "small",
+            "",
+            "Publicado em " + franFormatarData(avaliacao.data)
+        );
+
+        const botaoExcluir = franCriarTexto(
+            "button",
+            "botao-excluir-avaliacao",
+            "Excluir avaliação"
+        );
+
+        botaoExcluir.type = "button";
+
+        botaoExcluir.dataset.id = avaliacao.id;
+
+        cartao.appendChild(estrelas);
+        cartao.appendChild(comentario);
+        cartao.appendChild(nome);
+        cartao.appendChild(data);
+        cartao.appendChild(botaoExcluir);
+
+        lista.appendChild(cartao);
+
+    });
+
+}
+
+
+// Evento para excluir uma avaliação.
+const franListaAdmin = document.querySelector(
+    "#lista-avaliacoes-admin"
+);
+
+if (franListaAdmin) {
+
+    franListaAdmin.addEventListener("click", function (evento) {
+
+        const botao = evento.target.closest(
+            ".botao-excluir-avaliacao"
+        );
+
+        if (!botao) {
+            return;
+        }
+
+        const id = botao.dataset.id;
+
+        const confirmar = confirm(
+            "Tem certeza que deseja excluir esta avaliação?"
+        );
+
+        if (!confirmar) {
+            return;
+        }
+
+
+        // Remove somente a avaliação selecionada.
+        const avaliacoes = franObterAvaliacoes();
+
+        const atualizadas = avaliacoes.filter(
+            function (avaliacao) {
+
+                return avaliacao.id !== id;
+
+            }
+        );
+
+
+        // Salva a nova lista.
+        const salvou = franSalvarAvaliacoes(atualizadas);
+
+        if (!salvou) {
+
+            alert("Não foi possível excluir a avaliação.");
+
+            return;
+
+        }
+
+
+        // Atualiza as duas listas.
+        franMostrarAvaliacoes();
+        franMostrarAvaliacoesAdmin();
+
+        alert("Avaliação excluída com sucesso!");
+
+    });
+
+}
+
+
+// Atualiza as avaliações ao abrir as páginas.
+franMostrarAvaliacoes();
+franMostrarAvaliacoesAdmin();
+
+
+// Atualiza automaticamente quando outra aba do mesmo
+// navegador modifica as avaliações.
+window.addEventListener("storage", function (evento) {
+
+    if (evento.key === franChaveAvaliacoes) {
+
+        franMostrarAvaliacoes();
+        franMostrarAvaliacoesAdmin();
+
+    }
+
+});
