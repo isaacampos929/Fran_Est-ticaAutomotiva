@@ -1,4 +1,3 @@
-
 /* ========================================
    PÁGINA INICIAL
 ======================================== */
@@ -673,4 +672,167 @@ td {
     .status-demo {
         align-self: flex-start;
     }
+}
+
+/* ========================================
+   LOGIN ADMINISTRATIVO
+======================================== */
+
+#area-login[hidden],
+#painel-admin-conteudo[hidden] {
+    display: none !important;
+}
+
+.login-admin {
+    min-height: 600px;
+    padding: 75px 7%;
+
+    display: grid;
+    place-items: center;
+
+    background:
+        radial-gradient(circle at 20% 20%, #eee8dd, transparent 40%),
+        var(--fundo);
+}
+
+.login-caixa {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 45px;
+
+    background-color: var(--branco);
+    border: 1px solid var(--cinza-claro);
+    border-radius: 30px;
+
+    box-shadow: var(--sombra-forte);
+
+    animation: subirSuave 0.7s ease;
+}
+
+.login-caixa h1 {
+    margin-bottom: 15px;
+    font-size: 38px;
+}
+
+.login-descricao {
+    margin-bottom: 30px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.login-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    margin-bottom: 22px;
+}
+
+.login-campo label {
+    color: var(--preto);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.login-campo input {
+    width: 100%;
+    padding: 15px 17px;
+
+    color: var(--preto);
+    background-color: #fbfaf8;
+
+    border: 1px solid var(--cinza-claro);
+    border-radius: 13px;
+
+    outline: none;
+    transition: 0.3s ease;
+}
+
+.login-campo input:focus {
+    background-color: var(--branco);
+    border-color: var(--vermelho);
+    box-shadow: 0 0 0 4px rgba(169, 38, 48, 0.08);
+}
+
+.login-botao {
+    width: 100%;
+    margin-top: 10px;
+}
+
+#mensagem-login {
+    min-height: 20px;
+    margin: 5px 0;
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+#mensagem-login.erro {
+    color: var(--vermelho);
+}
+
+.login-rodape {
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--cinza-claro);
+
+    font-size: 11px;
+    text-align: center;
+}
+
+/* ========================================
+   CABEÇALHO DO PAINEL
+======================================== */
+
+.admin-topo {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    margin-bottom: 35px;
+}
+
+.admin-topo h1 {
+    margin-bottom: 10px;
+}
+
+.admin-topo p {
+    font-size: 14px;
+}
+
+.admin-topo strong {
+    color: var(--vermelho);
+}
+
+#botao-sair {
+    min-width: 140px;
+}
+
+/* RESPONSIVIDADE DO LOGIN */
+
+@media (max-width: 480px) {
+
+    .login-admin {
+        min-height: 520px;
+        padding: 45px 6%;
+    }
+
+    .login-caixa {
+        padding: 28px 22px;
+        border-radius: 23px;
+    }
+
+    .login-caixa h1 {
+        font-size: 32px;
+    }
+
+    .admin-topo {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
 }

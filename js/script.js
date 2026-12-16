@@ -1,4 +1,3 @@
-
 /* ========================================
    MENU DE NAVEGAÇÃO
 ======================================== */
@@ -204,6 +203,130 @@ if (formularioAgendamento) {
             "Demonstração concluída! Nenhuma solicitação foi enviada ou salva. O agendamento real será implementado em outra etapa.";
 
         mensagemAgendamento.style.color = "#287544";
+
+    });
+
+}
+
+/* ========================================
+   LOGIN DA ÁREA ADMINISTRATIVA
+======================================== */
+
+// Usuários autorizados.
+const usuariosAutorizados = [
+    "Isaac da Silva Campos",
+    "Franciane de Oliveira Boline"
+];
+
+// Senha compartilhada para o rascunho.
+const senhaCompartilhada = "Fr@n29";
+
+// Elementos da página.
+const formularioLogin = document.querySelector("#form-login-admin");
+
+const areaLogin = document.querySelector("#area-login");
+
+const painelAdmin = document.querySelector("#painel-admin-conteudo");
+
+const campoUsuario = document.querySelector("#usuario-admin");
+
+const campoSenha = document.querySelector("#senha-admin");
+
+const mensagemLogin = document.querySelector("#mensagem-login");
+
+const nomeLogado = document.querySelector("#nome-logado");
+
+const botaoSair = document.querySelector("#botao-sair");
+
+
+// Verifica se o formulário existe.
+if (formularioLogin) {
+
+    // Evento de envio do formulário.
+    formularioLogin.addEventListener("submit", function (evento) {
+
+        evento.preventDefault();
+
+        const usuarioDigitado = campoUsuario.value.trim();
+
+        const senhaDigitada = campoSenha.value;
+
+        // Procura o usuário autorizado.
+        const usuarioEncontrado = usuariosAutorizados.find(
+            function (usuario) {
+
+                return usuario.toLocaleLowerCase("pt-BR") ===
+                    usuarioDigitado.toLocaleLowerCase("pt-BR");
+
+            }
+        );
+
+        // Verifica usuário e senha.
+        if (usuarioEncontrado && senhaDigitada === senhaCompartilhada) {
+
+            // Esconde a tela de login.
+            areaLogin.hidden = true;
+
+            // Mostra o painel.
+            painelAdmin.hidden = false;
+
+            // Identifica o usuário conectado.
+            nomeLogado.textContent = usuarioEncontrado;
+
+            // Limpa o formulário.
+            formularioLogin.reset();
+
+            mensagemLogin.textContent = "";
+
+            // Volta a página para o início do painel.
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        } else {
+
+            // Mostra mensagem de erro.
+            mensagemLogin.textContent =
+                "Nome ou senha incorretos. Verifique seus dados.";
+
+            mensagemLogin.classList.add("erro");
+
+            campoSenha.value = "";
+
+        }
+
+    });
+
+}
+
+
+// ========================================
+// SAIR DA ÁREA ADMINISTRATIVA
+// ========================================
+
+if (botaoSair) {
+
+    botaoSair.addEventListener("click", function () {
+
+        // Esconde o painel.
+        painelAdmin.hidden = true;
+
+        // Volta para a tela de login.
+        areaLogin.hidden = false;
+
+        // Limpa os campos.
+        formularioLogin.reset();
+
+        mensagemLogin.textContent = "";
+
+        mensagemLogin.classList.remove("erro");
+
+        // Volta ao início da página.
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
     });
 
