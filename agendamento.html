@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -19,24 +20,61 @@
     <header class="cabecalho">
 
         <a class="marca" href="index.html">
-            <span class="marca-nome">FRAN<span>.</span></span>
-            <span class="marca-descricao">ESTÉTICA AUTOMOTIVA</span>
+
+            <span class="marca-nome">
+                FRAN<span>.</span>
+            </span>
+
+            <span class="marca-descricao">
+                ESTÉTICA AUTOMOTIVA
+            </span>
+
         </a>
 
-        <button class="botao-menu" type="button"
-            aria-label="Abrir menu" aria-expanded="false">
+        <button
+            class="botao-menu"
+            type="button"
+            aria-label="Abrir menu"
+            aria-expanded="false">
+
             ☰
+
         </button>
 
         <nav class="navegacao">
-            <a href="index.html">Início</a>
-            <a href="historia.html">História</a>
-            <a href="servicos.html">Serviços</a>
-            <a href="trabalhos.html">Trabalhos</a>
-            <a href="avaliacoes.html">Avaliações</a>
-            <a href="agendamento.html">Agendamento</a>
-            <a href="contato.html">Contato</a>
-            <a class="link-admin" href="admin.html">Administração</a>
+
+            <a href="index.html">
+                Início
+            </a>
+
+            <a href="historia.html">
+                História
+            </a>
+
+            <a href="servicos.html">
+                Serviços
+            </a>
+
+            <a href="trabalhos.html">
+                Trabalhos
+            </a>
+
+            <a href="avaliacoes.html">
+                Avaliações
+            </a>
+
+            <a href="agendamento.html">
+                Agendamento
+            </a>
+
+            <a href="contato.html">
+                Contato
+            </a>
+
+            <a class="link-admin" href="admin.html">
+                Administração
+            </a>
+
         </nav>
 
     </header>
@@ -47,9 +85,13 @@
         <!-- APRESENTAÇÃO -->
         <section class="titulo-pagina">
 
-            <p class="etiqueta">RESERVE UM HORÁRIO</p>
+            <p class="etiqueta">
+                RESERVE UM HORÁRIO
+            </p>
 
-            <h1>Vamos agendar seu <span>atendimento?</span></h1>
+            <h1>
+                Vamos agendar seu <span>atendimento?</span>
+            </h1>
 
             <p>
                 Preencha seus dados e solicite seu atendimento.
@@ -63,11 +105,15 @@
 
             <form class="formulario" id="form-agendamento">
 
-                <h2>Seus dados</h2>
+                <h2>
+                    Seus dados
+                </h2>
 
                 <div class="grade-campos">
 
+                    <!-- NOME -->
                     <label>
+
                         Nome completo
 
                         <input
@@ -76,10 +122,13 @@
                             placeholder="Seu nome completo"
                             maxlength="100"
                             required>
+
                     </label>
 
 
+                    <!-- TELEFONE -->
                     <label>
+
                         Telefone
 
                         <input
@@ -88,10 +137,13 @@
                             placeholder="(00) 00000-0000"
                             maxlength="20"
                             required>
+
                     </label>
 
 
+                    <!-- SERVIÇO -->
                     <label class="campo-largo">
+
                         Serviço desejado
 
                         <select name="servico" required>
@@ -100,19 +152,30 @@
                                 Selecione um serviço
                             </option>
 
-                            <option>Lavagem de carros</option>
+                            <option>
+                                Lavagem de carros
+                            </option>
 
-                            <option>Lavagem de motos</option>
+                            <option>
+                                Lavagem de motos
+                            </option>
 
-                            <option>Higienização de sofás</option>
+                            <option>
+                                Higienização de sofás
+                            </option>
 
-                            <option>Higienização de colchões</option>
+                            <option>
+                                Higienização de colchões
+                            </option>
 
                         </select>
+
                     </label>
 
 
+                    <!-- DADOS DO VEÍCULO -->
                     <label class="campo-largo">
+
                         Marca, modelo e ano do veículo
 
                         <input
@@ -120,10 +183,13 @@
                             name="veiculo"
                             placeholder="Ex.: Honda Civic 2022 (quando aplicável)"
                             maxlength="120">
+
                     </label>
 
 
+                    <!-- DADOS DO ESTOFADO -->
                     <label class="campo-largo">
+
                         Tipo e tamanho do sofá ou colchão
 
                         <input
@@ -131,10 +197,13 @@
                             name="estofado"
                             placeholder="Ex.: Sofá de 3 lugares (quando aplicável)"
                             maxlength="120">
+
                     </label>
 
 
+                    <!-- DATA -->
                     <label>
+
                         Data desejada
 
                         <input
@@ -142,10 +211,13 @@
                             name="data"
                             id="data-agendamento"
                             required>
+
                     </label>
 
 
+                    <!-- HORÁRIO -->
                     <label>
+
                         Horário desejado
 
                         <select name="horario" required>
@@ -164,10 +236,13 @@
                             <option>15:00</option>
 
                         </select>
+
                     </label>
 
 
+                    <!-- ENDEREÇO -->
                     <label class="campo-largo">
+
                         Endereço completo
 
                         <input
@@ -176,10 +251,13 @@
                             placeholder="Rua, número, bairro e cidade"
                             maxlength="200"
                             required>
+
                     </label>
 
 
+                    <!-- OBSERVAÇÕES -->
                     <label class="campo-largo">
+
                         Observações
 
                         <textarea
@@ -187,11 +265,13 @@
                             rows="4"
                             maxlength="600"
                             placeholder="Informações adicionais (opcional)"></textarea>
+
                     </label>
 
                 </div>
 
 
+                <!-- BOTÃO DE ENVIO -->
                 <button
                     class="botao botao-principal"
                     type="submit">
@@ -201,17 +281,22 @@
                 </button>
 
 
+                <!-- MENSAGEM DO FORMULÁRIO -->
                 <p
                     class="mensagem-formulario"
                     id="mensagem-agendamento"
                     role="status"
                     aria-live="polite">
+
                 </p>
 
 
+                <!-- AVISO -->
                 <p class="nota-informativa">
+
                     Esta é uma solicitação de agendamento.
                     O horário ainda depende da confirmação da empresa.
+
                 </p>
 
             </form>
@@ -220,15 +305,23 @@
             <!-- INFORMAÇÕES LATERAIS -->
             <aside class="informacao-lateral">
 
-                <p class="etiqueta">HORÁRIO DE ATENDIMENTO</p>
+                <p class="etiqueta">
+                    HORÁRIO DE ATENDIMENTO
+                </p>
 
-                <h3>Segunda a sexta</h3>
+                <h3>
+                    Segunda a sexta
+                </h3>
 
-                <p>Das 08h às 16h.</p>
+                <p>
+                    Das 08h às 16h.
+                </p>
 
                 <div class="linha-fina"></div>
 
-                <p class="etiqueta">IMPORTANTE</p>
+                <p class="etiqueta">
+                    IMPORTANTE
+                </p>
 
                 <p>
                     O atendimento é realizado a domicílio.
@@ -248,9 +341,12 @@
 
         <div class="rodape-conteudo">
 
+            <!-- MARCA -->
             <a class="marca marca-rodape" href="index.html">
 
-                <span class="marca-nome">FRAN<span>.</span></span>
+                <span class="marca-nome">
+                    FRAN<span>.</span>
+                </span>
 
                 <span class="marca-descricao">
                     ESTÉTICA AUTOMOTIVA
@@ -258,22 +354,43 @@
 
             </a>
 
-            <p>Qualidade e cuidado em cada detalhe.</p>
 
+            <!-- DESCRIÇÃO -->
+            <p>
+                Qualidade e cuidado em cada detalhe.
+            </p>
+
+
+            <!-- LINKS -->
             <div class="links-rodape">
-                <a href="contato.html">Contato</a>
-                <a href="privacidade.html">Privacidade</a>
-                <a href="admin.html">Administração</a>
+
+                <a href="contato.html">
+                    Contato
+                </a>
+
+                <a href="privacidade.html">
+                    Privacidade
+                </a>
+
+                <a href="admin.html">
+                    Administração
+                </a>
+
             </div>
 
         </div>
 
+
+        <!-- COPYRIGHT -->
         <p class="copyright">
+
             © <span class="ano-atual"></span>
             Fran Estética Automotiva.
+
         </p>
 
     </footer>
 
 </body>
+
 </html>
